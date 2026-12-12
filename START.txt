@@ -1,0 +1,1 @@
+Run Reflex R1 only. Follow AGENTS.md, the reflex-experiment skill and docs/R1.md. Run python verify.py before and after. Deliver a reviewable diff and a short verdict. No push, retry, extra services or follow-up tasks.

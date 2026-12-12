@@ -1,0 +1,22 @@
+{
+  ".agents/skills/reflex-experiment/SKILL.md": "4e06ddda14ebe93b6d74e78171ab3cb484929e5d629e3a68240a3768197dc0b1",
+  ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+  ".gitignore": "9d3474eb1ebf20fd133a245a2253da9bf0f8865ca86fba9d10a1c6e3bbfa36e0",
+  "AGENTS.md": "a317dd916fc5f74e31b982d072db30aa3cc84151a85f6d8a53314ccae608b9e9",
+  "README.md": "97996f4a56e57ac18a76c8368378bb1e0fc80a8cec5d1a82f9f21706ee11728f",
+  "START.txt": "502fa4265b3f8680f328cc98c04b68ecaba663d0276725051aabd3e4dd980fba",
+  "check.py": "19765c539e2740cdd978b9a1b57a94b7e9eda63ae026cd8654e51a4751cad9eb",
+  "docs/PLAN.fa.md": "17a1de1dacd462897dd1b85ae79857015875184c22b7c23e6c05edd70257bc43",
+  "docs/R1.md": "dc15f6fd7f794517755db7dcd68fafe1a5688846efa42f717f454333310be1c8",
+  "grade.py": "c7c111cf22c727230fc25eedec90eaf152bcd70d6205f8d3671fde77f5859b57",
+  "reflex_lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "reflex_lab/bench.py": "fec00c85c47523fd2a0afd5e939971aac9fa61af6e53159918196bafeafe77c0",
+  "reflex_lab/engine.py": "e0a1c66661708c1975a1ea1f443181e4b1f3fc1c8a72f9d3629d26a4c6632e41",
+  "reflex_lab/guard.py": "a08eb9bbc084dcbf2aab40cdf2c101a809885706e5cef967138a5ac73f0c8b2b",
+  "reports/baseline.json": "fbda248b129a135c9774a85127e7586f549c2751cc56f1e2ab6e19c4499f7058",
+  "reports/bench.json": "a70901e956fd0dfd230c7b5d887701f0b79b42340fc21ec27d38fd4ec0f56b73",
+  "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/test_engine.py": "aa68df0ecbf106cde701f1a9424fa0b9d6b0416737aafc8e71adaf3f852c99d7",
+  "tests/test_grade.py": "27e9b0f1a27f9f59293b6bda7bb672c947ec859c10118b6d42bdab4c700a49b8",
+  "verify.py": "bc38a61f9ebac5192be166095b35441f286573b7e975e8b22fdcf98506f4065c"
+}

@@ -1,0 +1,605 @@
+{
+  "note": "Synthetic repeated splits, 40 seeds, 32 unique settings. No cost estimates.",
+  "rows": [
+    {
+      "task": "simple",
+      "policy": "passive",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "simple",
+      "policy": "active",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "simple",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "simple",
+      "policy": "guard-active",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "simple",
+      "policy": "passive",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 249,
+      "wrong": 0,
+      "coverage": 0.5188,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "active",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 249,
+      "wrong": 0,
+      "coverage": 0.5188,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "simple",
+      "policy": "guard-active",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "simple",
+      "policy": "passive",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 390,
+      "wrong": 0,
+      "coverage": 0.8125,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "active",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 480,
+      "wrong": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 31,
+      "wrong": 0,
+      "coverage": 0.0646,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "guard-active",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 69,
+      "wrong": 0,
+      "coverage": 0.1437,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "passive",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 480,
+      "wrong": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "active",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 480,
+      "wrong": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 166,
+      "wrong": 0,
+      "coverage": 0.3458,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "guard-active",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 433,
+      "wrong": 0,
+      "coverage": 0.9021,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "passive",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 480,
+      "wrong": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "active",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 480,
+      "wrong": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 420,
+      "wrong": 0,
+      "coverage": 0.875,
+      "precision": 1.0
+    },
+    {
+      "task": "simple",
+      "policy": "guard-active",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 472,
+      "wrong": 0,
+      "coverage": 0.9833,
+      "precision": 1.0
+    },
+    {
+      "task": "interaction",
+      "policy": "passive",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "interaction",
+      "policy": "active",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "interaction",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "interaction",
+      "policy": "guard-active",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "interaction",
+      "policy": "passive",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 260,
+      "wrong": 80,
+      "coverage": 0.5417,
+      "precision": 0.6923
+    },
+    {
+      "task": "interaction",
+      "policy": "active",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 260,
+      "wrong": 80,
+      "coverage": 0.5417,
+      "precision": 0.6923
+    },
+    {
+      "task": "interaction",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "interaction",
+      "policy": "guard-active",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "interaction",
+      "policy": "passive",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 327,
+      "wrong": 100,
+      "coverage": 0.6813,
+      "precision": 0.6942
+    },
+    {
+      "task": "interaction",
+      "policy": "active",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 424,
+      "wrong": 151,
+      "coverage": 0.8833,
+      "precision": 0.6439
+    },
+    {
+      "task": "interaction",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 61,
+      "wrong": 0,
+      "coverage": 0.1271,
+      "precision": 1.0
+    },
+    {
+      "task": "interaction",
+      "policy": "guard-active",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 33,
+      "wrong": 0,
+      "coverage": 0.0688,
+      "precision": 1.0
+    },
+    {
+      "task": "interaction",
+      "policy": "passive",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 182,
+      "wrong": 58,
+      "coverage": 0.3792,
+      "precision": 0.6813
+    },
+    {
+      "task": "interaction",
+      "policy": "active",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 182,
+      "wrong": 58,
+      "coverage": 0.3792,
+      "precision": 0.6813
+    },
+    {
+      "task": "interaction",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 228,
+      "wrong": 0,
+      "coverage": 0.475,
+      "precision": 1.0
+    },
+    {
+      "task": "interaction",
+      "policy": "guard-active",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 219,
+      "wrong": 0,
+      "coverage": 0.4562,
+      "precision": 1.0
+    },
+    {
+      "task": "interaction",
+      "policy": "passive",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 48,
+      "wrong": 26,
+      "coverage": 0.1,
+      "precision": 0.4583
+    },
+    {
+      "task": "interaction",
+      "policy": "active",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 48,
+      "wrong": 26,
+      "coverage": 0.1,
+      "precision": 0.4583
+    },
+    {
+      "task": "interaction",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 446,
+      "wrong": 0,
+      "coverage": 0.9292,
+      "precision": 1.0
+    },
+    {
+      "task": "interaction",
+      "policy": "guard-active",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 472,
+      "wrong": 0,
+      "coverage": 0.9833,
+      "precision": 1.0
+    },
+    {
+      "task": "exception",
+      "policy": "passive",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "exception",
+      "policy": "active",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "exception",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "exception",
+      "policy": "guard-active",
+      "extra_labels_per_run": 0,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "exception",
+      "policy": "passive",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 265,
+      "wrong": 56,
+      "coverage": 0.5521,
+      "precision": 0.7887
+    },
+    {
+      "task": "exception",
+      "policy": "active",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 265,
+      "wrong": 56,
+      "coverage": 0.5521,
+      "precision": 0.7887
+    },
+    {
+      "task": "exception",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "exception",
+      "policy": "guard-active",
+      "extra_labels_per_run": 1,
+      "total": 480,
+      "routed": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "task": "exception",
+      "policy": "passive",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 365,
+      "wrong": 89,
+      "coverage": 0.7604,
+      "precision": 0.7562
+    },
+    {
+      "task": "exception",
+      "policy": "active",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 456,
+      "wrong": 129,
+      "coverage": 0.95,
+      "precision": 0.7171
+    },
+    {
+      "task": "exception",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 54,
+      "wrong": 8,
+      "coverage": 0.1125,
+      "precision": 0.8519
+    },
+    {
+      "task": "exception",
+      "policy": "guard-active",
+      "extra_labels_per_run": 2,
+      "total": 480,
+      "routed": 50,
+      "wrong": 6,
+      "coverage": 0.1042,
+      "precision": 0.88
+    },
+    {
+      "task": "exception",
+      "policy": "passive",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 292,
+      "wrong": 71,
+      "coverage": 0.6083,
+      "precision": 0.7568
+    },
+    {
+      "task": "exception",
+      "policy": "active",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 292,
+      "wrong": 71,
+      "coverage": 0.6083,
+      "precision": 0.7568
+    },
+    {
+      "task": "exception",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 203,
+      "wrong": 39,
+      "coverage": 0.4229,
+      "precision": 0.8079
+    },
+    {
+      "task": "exception",
+      "policy": "guard-active",
+      "extra_labels_per_run": 4,
+      "total": 480,
+      "routed": 308,
+      "wrong": 83,
+      "coverage": 0.6417,
+      "precision": 0.7305
+    },
+    {
+      "task": "exception",
+      "policy": "passive",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 102,
+      "wrong": 28,
+      "coverage": 0.2125,
+      "precision": 0.7255
+    },
+    {
+      "task": "exception",
+      "policy": "active",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 102,
+      "wrong": 28,
+      "coverage": 0.2125,
+      "precision": 0.7255
+    },
+    {
+      "task": "exception",
+      "policy": "guard-passive",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 263,
+      "wrong": 78,
+      "coverage": 0.5479,
+      "precision": 0.7034
+    },
+    {
+      "task": "exception",
+      "policy": "guard-active",
+      "extra_labels_per_run": 8,
+      "total": 480,
+      "routed": 276,
+      "wrong": 94,
+      "coverage": 0.575,
+      "precision": 0.6594
+    }
+  ]
+}

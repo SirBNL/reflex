@@ -1,0 +1,27 @@
+{
+  "model": "Guarded",
+  "tasks": {
+    "simple": {
+      "total": 480,
+      "routed": 433,
+      "wrong": 0,
+      "coverage": 0.9020833333333333,
+      "error": 0.0
+    },
+    "interaction": {
+      "total": 480,
+      "routed": 219,
+      "wrong": 0,
+      "coverage": 0.45625,
+      "error": 0.0
+    },
+    "exception": {
+      "total": 480,
+      "routed": 308,
+      "wrong": 83,
+      "coverage": 0.6416666666666667,
+      "error": 0.2694805194805195
+    }
+  },
+  "development_gate": false
+}
