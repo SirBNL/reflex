@@ -1,60 +1,91 @@
-# Reflex · decision lab 0.1
+# Reflex v0.2
 
-**راهنمای فارسی و برنامه پروژه** — [برنامه](docs/PLAN.fa.md) · [پرامپت یک‌مرحله‌ای](START.txt) · [مأموریت](docs/R1.md)
+An offline Python SDK for learning repeated categorical decisions from verified
+examples. Reflex returns labels. Your application supplies a fallback and decides
+how to use the result. Shadow mode is the default.
 
-Can a learner ask a few useful questions before recommending a shortcut to an agent?
-This is a small, offline experiment. It makes shadow suggestions and has no tool executor.
-The development gate fails on a known exception. No token, cost or production claims.
+## Quick start
 
-## Reproduce
-
-From this directory use CPython 3.12 with its standard library. No install or keys.
+Run from the checkout with CPython 3.12. All commands use the standard library.
+No install, credentials, network or external tools are needed.
 
 ```sh
-python check.py
-python grade.py
+python -m reflex_lab demo
+python -m reflex_lab inspect
+python -m reflex_lab explain
+python -m reflex_lab stats
+python -m reflex_lab benchmark
+python verify.py
 ```
 
-The first command discovers tests and checks all 60 benchmark rows against a frozen
-reference. The second runs the R1 public gate on Candidate when present, otherwise on
-Guarded. The initial result should say **development_gate = false**. This is the known
-research problem. Do not edit the evaluator to turn it green. Review any returned code
-before running it. Run tests only on trusted, reviewed changes.
+The demo uses a simulated web workspace on Linux. Watch npm selection become
+automatic, fall back on a new policy and recover with pnpm. The demo writes
+`.private/reflex-demo.sqlite3`. Repeated runs append history and counters.
+Use `python -m reflex_lab --db PATH demo` to choose another demo file. Use a
+dedicated database because the demo registers two policies for `coding.packages`.
 
-## How to read the experiment
+```sh
+python -m reflex_lab inspect coding.packages --all
+python -m reflex_lab explain coding.packages '{"stack":"web","lock":"missing","workspace":"yes","os":"mac","region":"west"}'
+python -m reflex_lab benchmark --seeds 101 103 107 --output /tmp/reflex-run.json
+```
 
-- Each example has five binary features. All 32 combinations are enumerated.
-  Eight initial examples confound three features. A seeded shuffle splits the remaining
-  examples between a 12-item query pool and 12 held-out examples. Forty repeated splits
-  share examples. Scores sum decisions across splits, not unique observations.
-- Simple labels follow one feature. Interaction labels switch between two features
-  according to a third. The exception requires two simultaneous conditions to switch.
-  These synthetic rules are not package manager advice.
-- Learner builds minimum-width consistent lookup tables, requiring agreement and
-  repeated evidence. Guarded keeps all consistent single keys and conditional switches.
-  Unknown cells block a suggestion. At least one agreeing cell needs two observations.
-  Predictions hold only within a declared revision and schema. Invalidation by revision
-  requires the caller to update the revision. No automatic drift detection.
-- Active selection prioritizes disagreements and breaks ties by unknown cells in Guarded.
-  Passive takes the next shuffled example. Both use the same label budget, even when
-  active selection has no preference. The query generator never sees test examples.
-- Coverage = suggested / total. Conditional error = wrong / suggested. No suggestions
-  gives undefined error. Shadow suggestions are never executed. The baseline uses
-  in-memory refitting, small finite domains and externally supplied labels. Do not use
-  it for deployment, sensitive data or autonomous actions.
+Choose a new file for each JSON run. The benchmark includes cold starts,
+calibration, held-out tasks and a policy change in three simulated environments.
+Read [the R2 findings](reports/R2.md) and [machine-readable results](reports/R2.json)
+before interpreting the numbers. All calls and token estimates are simulated.
 
-[Reference results](reports/bench.json) · [Baseline gate](reports/baseline.json) · [Experiment rules](AGENTS.md)
+## Minimal integration
 
-The next question is whether a candidate can catch omitted conditions without just
-refusing everything. The public gate is a development heuristic. A separate review
-on fresh tasks is required even if it passes.
+```python
+from reflex_lab import Reflex
 
-## Codex Cloud · R1
+with Reflex(mode="adaptive", minimum=4, support=2) as lab:
+    route = lab.register("desk", {"topic": ["invoice", "login"]},
+                         ["billing", "accounts"], revision="policy-1")
+    x = {"topic": "invoice"}
+    # Four independently checked historical tickets, each with a unique ID.
+    for event, topic, desk in [("t1", "invoice", "billing"), ("t2", "login", "accounts"),
+                               ("t3", "invoice", "billing"), ("t4", "login", "accounts")]:
+        route.observe(event, {"topic": topic}, desk)
+    result = route.decide(x, fallback=lambda: "billing")
+    print(result.label, result.automatic, result.explanation.reason)
+    # billing True exact
+```
 
-Keep AGENTS.md and .agents/skills at the repository root. Start a single task with
-the contents of START.txt. Use Python 3.12 and no dependency setup. Run
-`python verify.py` from the root before and after the task. This checks file hashes,
-the frozen experiment and the evaluator. BASELINE_OK with a false development gate
-is expected before R1. R1_FILES_OK does not imply the candidate met the research goal.
-Review the diff, including the verifier and manifest, before executing a returned patch.
-The manifest detects accidental edits and is not a security boundary.
+The example opts into adaptive mode and lowers the thresholds for a tiny domain.
+Supply an SQLite path as the first argument to `Reflex` to persist state.
+`lab.open("desk")` reopens the latest contract and thresholds. Register a **new
+revision** when policy changes. Old handles abstain. A schema, label set or
+activation change on registration also starts a fresh epoch.
+
+| Mode | Evaluate rules | Call fallback |
+| --- | --- | --- |
+| `observe` | No | Always |
+| `shadow` | Yes | Always |
+| `adaptive` | Yes | On abstention |
+
+Every mode learns **only** through explicit `observe`. Supply independently
+verified evidence. Never feed an unverified fallback or prediction back as truth.
+Malformed features cause abstention. Invalid training events and out-of-contract
+fallback labels raise `ValueError`. Fallback exceptions propagate.
+
+- `route.explain(x)` returns a proposal, reason and matching conditions without routing.
+- `route.inspect()`, `route.history()`, `route.version` and `lab.stats()` expose state.
+- `route.export_rules()` returns JSON with rules **and training events**. Keep it
+  private. `route.import_rules(text)` replaces the current evidence after validation.
+  Use only trusted sources. `route.rollback(version)` appends a restoration within
+  the current epoch. Both operations can restore old mistakes.
+- [Architecture and limits](docs/architecture.md) describes the inference guards,
+  persistence model, simulator and evaluation boundary.
+
+## Frozen experiment
+
+`python verify.py` checks the pinned original manifest, runs the test suite,
+compares all 60 R0 rows and reruns the original Guarded grade. The historical
+`development_gate: false` is expected. Its exception task has 83 incorrect
+suggestions among 308. R2 is evaluated separately.
+
+[Original results](reports/bench.json) · [Guarded grade](reports/baseline.json) ·
+[راهنمای فارسی نسخهٔ پیشین](docs/PLAN.fa.md) · [Closed R1 task](docs/R1.md) ·
+[Working agreement](AGENTS.md)

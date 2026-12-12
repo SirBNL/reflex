@@ -1,4 +1,4 @@
-"""Validate the offline starter or the R1 diff. Run only on reviewed code."""
+"""Validate R2 against the original R0 manifest. Run only on reviewed code."""
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -6,7 +6,15 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-ALLOWED = {"reflex_lab/candidate.py", "tests/test_candidate.py", "reports/R1.md"}
+MANIFEST_SHA256 = "2f2412f683368d0f183735b6162dfd9ff44b3542e32cc103cfb47e6d18cea92f"
+EDITABLE = {"AGENTS.md", "README.md", "verify.py", "reflex_lab/__init__.py"}
+R2 = {
+    "docs/architecture.md", "reports/R2.md", "reports/R2.json",
+    "reflex_lab/__main__.py", "reflex_lab/adaptive.py", "reflex_lab/runtime.py",
+    "reflex_lab/evaluate.py", "reflex_lab/sim/__init__.py", "reflex_lab/sim/core.py",
+    "reflex_lab/sim/coding.py", "reflex_lab/sim/support.py", "reflex_lab/sim/documents.py",
+    "tests/test_runtime.py", "tests/test_adaptive.py", "tests/test_sim.py", "tests/test_verify.py",
+}
 
 
 def inventory():
@@ -17,27 +25,33 @@ def inventory():
             continue
         if p.is_symlink():
             raise SystemExit(f"Unexpected symlink: {rel}")
-        if p.is_file() and rel.as_posix() != "manifest.json":
+        if p.is_file() and rel.as_posix() not in {"manifest.json", ".private/reflex-demo.sqlite3"}:
             files[rel.as_posix()] = sha256(p.read_bytes()).hexdigest()
     return files
 
 
+def validate(manifest: bytes, actual: dict) -> None:
+    if sha256(manifest).hexdigest() != MANIFEST_SHA256:
+        raise SystemExit("Original manifest changed")
+    before = json.loads(manifest)
+    frozen = set(before) - EDITABLE
+    unexpected = set(actual) - set(before) - R2
+    missing = (set(before) | R2) - set(actual)
+    modified = {p for p in frozen if actual.get(p) != before[p]}
+    empty = {p for p in R2 | EDITABLE if actual.get(p) == sha256(b"").hexdigest()}
+    problems = unexpected | missing | modified | empty
+    if problems:
+        raise SystemExit(f"Unexpected or incomplete diff: {sorted(problems)}")
+
+
 def main():
-    before = json.loads((ROOT / "manifest.json").read_text())
-    actual = inventory()
-    changed = {path for path in set(before) | set(actual) if actual.get(path) != before.get(path)}
-    if changed and changed != ALLOWED:
-        raise SystemExit(f"Unexpected or incomplete diff: {sorted(changed)}. Expected baseline or {sorted(ALLOWED)}")
-    if changed and any(not (ROOT / p).read_text().strip() for p in ALLOWED):
-        raise SystemExit("Empty R1 deliverable")
+    validate((ROOT / "manifest.json").read_bytes(), inventory())
     subprocess.run([sys.executable, "check.py"], cwd=ROOT, check=True)
     stats = json.loads(subprocess.check_output([sys.executable, "grade.py"], cwd=ROOT))
-    if not changed and stats != json.loads((ROOT / "reports/baseline.json").read_text()):
+    if stats != json.loads((ROOT / "reports/baseline.json").read_text()):
         raise SystemExit("Baseline mismatch")
-    if changed and stats["model"] != "Candidate":
-        raise SystemExit("Expected Candidate")
     print(json.dumps(stats))
-    print("R1_FILES_OK (review needed)" if changed else "BASELINE_OK")
+    print("R0_BASELINE_OK R2_FILES_OK (review needed)")
 
 
 if __name__ == "__main__":
