@@ -1,6 +1,6 @@
-# Reflex v1.0.0-rc.1
+# Reflex v1.0.0
 
-Local review candidate based on `SirBNL/reflex` main at `70cad97`. The PEP 440 version is `1.0.0rc1`.
+First version of the experimental, offline-verified SDK. The PEP 440 version is `1.0.0`.
 
 ## Review highlights
 
@@ -8,7 +8,7 @@ Audited decisions remain open to independent correction. The SDK now charges fai
 
 In [paired synthetic evaluation](reports/V1.md), auditing reduced net savings from 45.90% to 42.48% and cut repeated hidden-exception errors from 300 to 36. Short gradual changes often escaped detection. At five times the audit cost the strong repeat-skipping cache was cheaper. These results do not predict production performance.
 
-Tested locally with CPython 3.12.14 on Linux. The live provider path and hosted CI have not run. Review data retention, verification reliability, audit pricing, concurrency limits and migration before deployment. No license was added. Distribution terms and registry naming remain owner decisions. No tag, package or release was published.
+Tested on Linux with CPython 3.12.14 and 3.12.16; hosted CI passed on the release candidate. The optional live provider remains untested. Review data retention, verification reliability, audit pricing, concurrency limits and migration before deployment. MIT licensed. The distribution has not been published to PyPI; registry naming remains unverified.
 
 ## Suggested repository metadata
 

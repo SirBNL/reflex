@@ -5,5 +5,5 @@ from .journal import Result
 from .policy import Audit
 from .sdk import Decision, Reflex, StaleHandle
 
-__version__ = "1.0.0rc1"
+__version__ = "1.0.0"
 __all__ = ["Audit", "Decision", "Explanation", "Reflex", "Result", "Rule", "StaleHandle"]

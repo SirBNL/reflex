@@ -7,6 +7,7 @@ name = "sirbnl-reflex-decisions"
 dynamic = ["version"]
 description = "Local decision rules with independent audits and fallback for AI agents"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.12"
 dependencies = []
 

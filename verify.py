@@ -20,6 +20,7 @@ LEGACY = {
 
 
 V1 = {
+    "LICENSE",
     ".github/workflows/ci.yml",
     "CHANGELOG.md",
     "CONTRIBUTING.md",

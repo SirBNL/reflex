@@ -1,4 +1,4 @@
-# Limits of this release candidate
+# Limits of Reflex v1
 
 - A pure path and witnessed pairs can hide higher-order exceptions. The rare-exception study missed 15 of 17 occurrences over the long runs. Randomized auditing offers no finite detection guarantee.
 - One verified example enables exact reuse. Two wrong confirmations can teach a wrong correction. A conservative alarm also interrupts good rules when a verifier is noisy.

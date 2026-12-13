@@ -1,6 +1,6 @@
 ![Reflex — Teach your agent when it can skip the model.](assets/reflex.svg)
 
-![Release candidate 1, tested on CPython 3.12, zero runtime dependencies](assets/status.svg)
+![v1.0.0, tested on CPython 3.12, zero runtime dependencies](assets/status.svg)
 
 Reflex learns local routing rules from independently verified decisions, checks a sample of confident answers and calls your agent when evidence runs short.
 
@@ -110,4 +110,4 @@ python -m pip install --no-index --no-build-isolation .
 reflex-decisions demo --non-interactive
 ```
 
-The local distribution name is `sirbnl-reflex-decisions`. Nothing has been published. [Development and CI](CONTRIBUTING.md) · [Migration](docs/quickstart.md) · [Changelog](CHANGELOG.md) · [Frozen R2](reports/R2.md) · [Frozen R3](reports/R3.md)
+The local distribution name is `sirbnl-reflex-decisions`. The source is licensed under [MIT](LICENSE). No PyPI package has been published. [Development and CI](CONTRIBUTING.md) · [Migration](docs/quickstart.md) · [Changelog](CHANGELOG.md) · [Frozen R2](reports/R2.md) · [Frozen R3](reports/R3.md)

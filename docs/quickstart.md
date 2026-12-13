@@ -12,7 +12,7 @@ python -m venv "$tmp/env"
 "$tmp/env/bin/reflex-decisions" demo --plain
 ```
 
-The Python module is `reflex_decisions`. The console script is `reflex-decisions`. This is a local release candidate. Name availability has not been checked.
+The Python module is `reflex_decisions`. The console script is `reflex-decisions`. The SDK is experimental. Registry name availability has not been checked.
 
 ## Shadow first
 

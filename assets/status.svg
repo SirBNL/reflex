@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="424" height="26" viewBox="0 0 424 26" role="img">
-  <title>v1.0.0-rc.1 · Tested on CPython 3.12 · No runtime dependencies</title>
+  <title>v1.0.0 · Tested on CPython 3.12 · No runtime dependencies</title>
   <rect width="99" height="26" rx="5" fill="#115a50"/>
   <rect x="106" width="141" height="26" rx="5" fill="#26394e"/>
   <rect x="254" width="170" height="26" rx="5" fill="#26394e"/>
   <g font-family="DejaVu Sans,Arial,sans-serif" font-size="12" fill="#effaff" text-anchor="middle">
-    <text x="49" y="17">v1.0.0-rc.1</text>
+    <text x="49" y="17">v1.0.0</text>
     <text x="176" y="17">CPython 3.12 tested</text>
     <text x="339" y="17">0 runtime dependencies</text>
   </g>

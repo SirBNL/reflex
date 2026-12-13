@@ -19,7 +19,7 @@ def run(*args, cwd=ROOT, capture=False):
 def install(tmp):
     source = tmp / "source"
     source.mkdir()
-    for f in ("pyproject.toml", "README.md"):
+    for f in ("pyproject.toml", "README.md", "LICENSE"):
         shutil.copy2(ROOT / f, source / f)
     for package in ("reflex_decisions", "reflex_lab"):
         shutil.copytree(ROOT / package, source / package,

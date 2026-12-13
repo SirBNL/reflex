@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-rc.1 · local candidate
+## 1.0.0 · 2026-12-13
 
 - Added `reflex_decisions` with typed categorical contracts, shadow and adaptive routing, independent audit callbacks, delayed feedback and worker-thread async integration.
 - Added deterministic audit budgets, local quarantine, recovery streaks, rule retirement, SQLite replay, versioned rollback and validated JSON transfer.
