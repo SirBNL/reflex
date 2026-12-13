@@ -1,108 +1,113 @@
-# Reflex v0.3
+![Reflex — Teach your agent when it can skip the model.](assets/reflex.svg)
 
-An offline Python SDK for learning repeated categorical decisions from verified
-examples. Reflex returns labels. Your application supplies a fallback and decides
-how to use the result. Shadow mode is the default.
+![Release candidate 1, tested on CPython 3.12, zero runtime dependencies](assets/status.svg)
 
-## Quick start
+Reflex learns local routing rules from independently verified decisions, checks a sample of confident answers and calls your agent when evidence runs short.
 
-Run from the checkout with CPython 3.12. All commands use the standard library.
-No install, credentials, network or external tools are needed.
+For a support queue, an exact cache can remember a ticket. Reflex can also recognize a new combination of account type, priority and region. It returns a label. Your application controls every action.
 
-```sh
-python -m reflex_lab demo
-python -m reflex_lab inspect
-python -m reflex_lab explain
-python -m reflex_lab stats
-python -m reflex_lab benchmark
-python verify.py
-```
+**[Quickstart](docs/quickstart.md) · [Auditing](docs/auditing.md) · [Benchmarks](reports/V1.md) · [Integrations](docs/integrations.md) · [Release notes](RELEASE.md)**
 
-The demo uses a simulated web workspace on Linux. Watch npm selection become
-automatic, fall back on a new policy and recover with pnpm. The demo writes
-`.private/reflex-demo.sqlite3`. Repeated runs append history and counters.
-Use `python -m reflex_lab --db PATH demo` to choose another demo file. Use a
-dedicated database because the demo registers two policies for `coding.packages`.
+## Watch a rule break
+
+Run from the checkout with CPython 3.12. The demo needs no installation, credentials or network.
 
 ```sh
-python -m reflex_lab inspect coding.packages --all
-python -m reflex_lab explain coding.packages '{"stack":"web","lock":"missing","workspace":"yes","os":"mac","region":"west"}'
-python -m reflex_lab benchmark --seeds 101 103 107 --output /tmp/reflex-run.json
+python -m reflex_decisions demo --plain
 ```
 
-Choose a new file for each JSON run. The benchmark includes cold starts,
-calibration, held-out tasks and a policy change in three simulated environments.
-Read [the R2 findings](reports/R2.md) and [machine-readable results](reports/R2.json)
-before interpreting the numbers. All calls and token estimates are simulated.
+![Terminal replay showing a hidden exception, two local corrections and eleven incorrect decisions](assets/demo.svg)
 
-## R3 selective calibration
+[Plain transcript](reports/demo.txt) · [Simulator source](reflex_decisions/demo.py)
 
-Run `python -m reflex_lab.compare --output /tmp/reflex-r3.json` with an unused
-path for the paired [R3 experiment](reports/R3.md). The original benchmark and
-`from reflex_lab import Reflex` still use R2.
+The simulator hides a policy exception and then changes the policy without warning. The audits arrive **after seven mistakes and four more after the change**. The exceptionally repetitive workload makes this a demonstration of the mechanism. Use the paired study below to compare systems.
 
-For R3 use `from reflex_lab.r3 import ReflexV3, StopCalibration` and a dedicated
-database. Registration, verified observations and routing follow the example
-below. In adaptive mode, call `route.begin_batch(remaining)` with the expected
-number of future decisions before each separate calibration batch.
-`label, purchased = route.calibrate(x, request)` calls the zero-argument
-supplier only when buying evidence. Observe only purchased, independently
-verified results. On `StopCalibration`, skip the unresolved calibration item
-and any dependent steps. Use `decide` for serving. `route.economics()` tracks
-costs for the lifetime of that handle. Reopening restores verified evidence
-and starts fresh sampling estimates and cost counters.
+## Add a decision
 
-## Minimal integration
+Before integration, the host calls `agent()` on every request. Wrap that same callback as the fallback. This [tested example](examples/minimal.py) opts into adaptive mode and uses a simulated external receipt and verifier.
 
 ```python
-from reflex_lab import Reflex
+from reflex_decisions import Reflex
 
-with Reflex(mode="adaptive", minimum=4, support=2) as lab:
-    route = lab.register("desk", {"topic": ["invoice", "login"]},
-                         ["billing", "accounts"], revision="policy-1")
-    x = {"topic": "invoice"}
-    # Four independently checked historical tickets, each with a unique ID.
-    for event, topic, desk in [("t1", "invoice", "billing"), ("t2", "login", "accounts"),
-                               ("t3", "invoice", "billing"), ("t4", "login", "accounts")]:
-        route.observe(event, {"topic": topic}, desk)
-    result = route.decide(x, fallback=lambda: "billing")
-    print(result.label, result.automatic, result.explanation.reason)
-    # billing True exact
+
+def agent():
+    return "review"
+
+with Reflex(mode="adaptive") as lab:
+    route = lab.register("queue", {"tier": ["free", "pro"]}, ["review", "priority"])
+    x = {"tier": "pro"}
+    route.observe("receipt-7", x, "priority")
+    answer = route.decide(x, agent, verify=lambda: "priority")
+    print(answer.source, answer.label)
 ```
 
-The example opts into adaptive mode and lowers the thresholds for a tiny domain.
-Supply an SQLite path as the first argument to `Reflex` to persist state.
-`lab.open("desk")` reopens the latest contract and thresholds. Register a **new
-revision** when policy changes. Old handles abstain. A schema, label set or
-activation change on registration also starts a fresh epoch.
+The example prints `automatic priority`. Start an integration with `Reflex()` in **shadow mode**. It always calls the host and exposes the proposal for comparison. A model answer alone never teaches Reflex. Supply independently checked receipts through `observe` or delayed `feedback`.
 
-| Mode | Evaluate rules | Call fallback |
-| --- | --- | --- |
-| `observe` | No | Always |
-| `shadow` | Yes | Always |
-| `adaptive` | Yes | On abstention |
+## How it works
 
-Every mode learns **only** through explicit `observe`. Supply independently
-verified evidence. Never feed an unverified fallback or prediction back as truth.
-Malformed features cause abstention. Invalid training events and out-of-contract
-fallback labels raise `ValueError`. Fallback exceptions propagate.
+```mermaid
+flowchart LR
+    Host[Host application] --> SDK[Schema and revision]
+    SDK --> Rules[Exact evidence and categorical paths]
+    Rules --> Gate{Evidence and audit gate}
+    Gate -->|eligible| Label[Return label]
+    Gate -->|abstain| Agent[Host fallback]
+    Agent --> Label
+    Gate -->|sample or expiry| Check[Independent verifier]
+    Check --> Store[(SQLite journal)]
+    Host -->|verified feedback| Store
+    Store --> Rules
+```
 
-- `route.explain(x)` returns a proposal, reason and matching conditions without routing.
-- `route.inspect()`, `route.history()`, `route.version` and `lab.stats()` expose state.
-- `route.export_rules()` returns JSON with rules **and training events**. Keep it
-  private. `route.import_rules(text)` replaces the current evidence after validation.
-  Use only trusted sources. `route.rollback(version)` appends a restoration within
-  the current epoch. Both operations can restore old mistakes.
-- [Architecture and limits](docs/architecture.md) describes the inference guards,
-  persistence model, simulator and evaluation boundary.
+Each supported path must agree with the others. Distinct verified inputs supply evidence for generalization. A seeded audit lottery gives extra weight to unseen combinations, aging evidence and recent errors. Periodic checks also cover exact repeats. A due check that cannot run sends the request to fallback.
 
-## Frozen experiment
+```mermaid
+stateDiagram-v2
+    [*] --> Learning
+    Learning --> Eligible : sufficient verified evidence
+    Eligible --> Quarantine : verified disagreement
+    Quarantine --> Quarantine : conflicting receipt resets streak
+    Quarantine --> Eligible : fresh confirmations
+    Eligible --> Learning : explicit revision
+```
 
-`python verify.py` checks the pinned original manifest, runs the test suite,
-compares all 60 R0 rows and reruns the original Guarded grade. The historical
-`development_gate: false` is expected. Its exception task has 83 incorrect
-suggestions among 308. R2 is evaluated separately.
+A counterexample retires contradicted paths and quarantines the disputed input. Unrelated exact matches stay available. Rebuilding a broader path requires fresh, distinct witnesses. See [architecture](docs/architecture.md) and [audit semantics](docs/auditing.md).
 
-[Original results](reports/bench.json) · [Guarded grade](reports/baseline.json) ·
-[راهنمای فارسی نسخهٔ پیشین](docs/PLAN.fa.md) · [Closed R1 task](docs/R1.md) ·
-[Working agreement](AGENTS.md)
+## What did the checks cost?
+
+**Synthetic study** · 9,000 tasks · 34,018 decisions · three held-out seeds · coding, support and document workflows.
+
+![Bar chart comparing simulated net call reduction across caches, R2, R3 and v1](assets/savings.svg)
+
+| System | Automatic | Calibration | Audits | Fallback | Net saved | Task success |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Always-agent | 0 | 0 | 0 | 34,018 | 0% | 92.74% |
+| Exact cache | 13,960 | 6,528 | 0 | 20,058 | 21.85% | 95.01% |
+| Cache skipping verified repeats | 13,957 | 3,085 | 0 | 20,061 | 31.96% | 95.01% |
+| Frozen R2 | 15,607 | 6,528 | 0 | 18,411 | 26.69% | 95.36% |
+| Frozen R3 | 17,910 | 2,297 | 0 | 16,108 | 45.90% | 95.63% |
+| V1 audits off | 17,910 | 2,297 | 0 | 16,108 | 45.90% | 95.63% |
+| **V1 audited** | **17,886** | **2,299** | **1,135** | **16,132** | **42.48%** | **95.63%** |
+
+Net reduction is one minus total fallback, calibration and audit calls divided by all scored decisions. At five calls per audit, v1 falls to **29.14%**. The study observed zero wrong automatic answers on the sealed workflows. This gives no guarantee for a new policy.
+
+In a separate **online** test, frozen R3 missed the same hidden exception 300 times in 300 requests. Audited v1 missed it 36 times. Infrequent exceptions often escaped detection entirely. [Full results](reports/V1.md) include short runs, false alarms, latency and the common unseen-input probe. [Protocol](docs/benchmarks.md) · [Raw JSON](reports/V1.json)
+
+## Where it fits
+
+Use Reflex for bounded, reversible choices with repeat traffic and trustworthy receipts, such as selecting a queue, a document parser or a test suite. Measure whether the model call actually disappears. If the same generation still writes a reply, count **zero** skipped calls for that routing shortcut.
+
+Avoid open-ended generation, sparse one-off traffic, irreversible or safety-critical decisions, and cases where the host cannot independently verify outcomes. A finite audit budget can miss a rare error indefinitely. Read the [limitations](docs/limitations.md) before enabling adaptive execution.
+
+## Install and reproduce
+
+Use a clean source checkout for verification. Run the install command from a separate source copy if you want to keep build products outside the strict inventory. Offline builds need local setuptools and wheel.
+
+```sh
+python verify.py
+python -m reflex_decisions benchmark
+python -m pip install --no-index --no-build-isolation .
+reflex-decisions demo --non-interactive
+```
+
+The local distribution name is `sirbnl-reflex-decisions`. Nothing has been published. [Development and CI](CONTRIBUTING.md) · [Migration](docs/quickstart.md) · [Changelog](CHANGELOG.md) · [Frozen R2](reports/R2.md) · [Frozen R3](reports/R3.md)

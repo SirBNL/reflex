@@ -1,0 +1,18 @@
+  REFLEX    /    Support queue    +    offline simulation
+
+  Phase                              Tasks    Auto   Agent   Audit   Wrong
+  ------------------------------------------------------------------------
+  [=....]  Cold start                    3       0       3       0       0
+      Learned from 30 paid examples  /  5 paths propose accounts
+  [==...]  Repeat requests              80      80       0       8       0
+  [===..]  Hidden exception             24      22       2       3       7
+      #91  Audit disputed accounts  /  verified triage
+      #92  2 confirmations  /  resumed triage
+      Retired 5 contradicted paths
+  [====.]  Same input, new policy       24      22       2       4       4
+      #112  Audit disputed triage  /  verified accounts
+      #113  2 confirmations  /  resumed accounts
+  [=====]  After the change             60      60       0       7       0
+  ------------------------------------------------------------------------
+  7 agent + 30 calibration + 22 audit = 59 simulated calls
+  132/191 calls saved (69.1%)    |    180/191 correct decisions

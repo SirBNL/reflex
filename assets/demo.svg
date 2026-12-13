@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img">
+<title>Support routing demo, synthetic decisions</title>
+<rect width="1000" height="600" rx="16" fill="#0c1724"/>
+<g font-family="DejaVu Sans Mono,Consolas,monospace" font-size="19" xml:space="preserve">
+<text x="42" y="44" fill="#adc2d8">$ python -m reflex_decisions demo --plain</text>
+<text x="20" y="91" fill="#52e4c4">  REFLEX    /    Support queue    +    offline simulation</text>
+<text x="20" y="118" fill="#e7f2ff"></text>
+<text x="20" y="145" fill="#adc2d8">  Phase                              Tasks    Auto   Agent   Audit   Wrong</text>
+<text x="20" y="172" fill="#adc2d8">  ------------------------------------------------------------------------</text>
+<text x="20" y="199" fill="#e7f2ff">  [=....]  Cold start                    3       0       3       0       0</text>
+<text x="20" y="226" fill="#adc2d8">      Learned from 30 paid examples  /  5 paths propose accounts</text>
+<text x="20" y="253" fill="#e7f2ff">  [==...]  Repeat requests              80      80       0       8       0</text>
+<text x="20" y="280" fill="#e7f2ff">  [===..]  Hidden exception             24      22       2       3       7</text>
+<text x="20" y="307" fill="#ffc27d">      #91  Audit disputed accounts  /  verified triage</text>
+<text x="20" y="334" fill="#52e4c4">      #92  2 confirmations  /  resumed triage</text>
+<text x="20" y="361" fill="#adc2d8">      Retired 5 contradicted paths</text>
+<text x="20" y="388" fill="#e7f2ff">  [====.]  Same input, new policy       24      22       2       4       4</text>
+<text x="20" y="415" fill="#ffc27d">      #112  Audit disputed triage  /  verified accounts</text>
+<text x="20" y="442" fill="#52e4c4">      #113  2 confirmations  /  resumed accounts</text>
+<text x="20" y="469" fill="#e7f2ff">  [=====]  After the change             60      60       0       7       0</text>
+<text x="20" y="496" fill="#adc2d8">  ------------------------------------------------------------------------</text>
+<text x="20" y="523" fill="#e7f2ff">  7 agent + 30 calibration + 22 audit = 59 simulated calls</text>
+<text x="20" y="550" fill="#52e4c4">  132/191 calls saved (69.1%)    |    180/191 correct decisions</text>
+</g>
+</svg>
