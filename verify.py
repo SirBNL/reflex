@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parent
 MANIFEST_SHA256 = "2f2412f683368d0f183735b6162dfd9ff44b3542e32cc103cfb47e6d18cea92f"
 EDITABLE = {"AGENTS.md", "README.md", "verify.py", "reflex_lab/__init__.py"}
 R2 = {
+    "reflex_lab/r3.py", "reflex_lab/compare.py", "tests/test_r3.py",
+    "reports/R3.md", "reports/R3.json",
     "docs/architecture.md", "reports/R2.md", "reports/R2.json",
     "reflex_lab/__main__.py", "reflex_lab/adaptive.py", "reflex_lab/runtime.py",
     "reflex_lab/evaluate.py", "reflex_lab/sim/__init__.py", "reflex_lab/sim/core.py",
