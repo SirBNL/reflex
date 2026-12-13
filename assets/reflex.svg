@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="198" viewBox="0 0 1000 198" role="img" aria-labelledby="title desc">
+  <title id="title">Reflex</title>
+  <desc id="desc">Teach your agent when it can skip the model. A decision path branches through a verified checkpoint.</desc>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.2" fill="#25394b"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="198" rx="18" fill="#0c1724"/>
+  <rect x="580" width="420" height="198" rx="18" fill="url(#grid)"/>
+  <g fill="none" stroke="#52e4c4" stroke-linecap="round" stroke-linejoin="round" stroke-width="11">
+    <path d="M56 126V67Q56 54 69 54H98A25 25 0 0 1 98 104H85L121 141"/>
+    <path d="M76 78H95" stroke="#eff6ff"/>
+  </g>
+  <g font-family="DejaVu Sans,Arial,sans-serif">
+    <text x="164" y="94" fill="#f3f8ff" font-size="56" font-weight="bold" letter-spacing="9">REFLEX</text>
+    <text x="166" y="137" fill="#b9cddd" font-size="20">Teach your agent when it can skip the model.</text>
+  </g>
+  <g fill="none" stroke-width="3">
+    <path stroke="#607b98" d="M695 99H930M748 99L802 154H870L926 99"/>
+    <path stroke="#52e4c4" d="M695 99H748L802 44H870L926 99H970"/>
+    <g fill="#0c1724" stroke="#52e4c4">
+      <circle cx="694" cy="99" r="7"/><circle cx="748" cy="99" r="7"/>
+      <circle cx="834" cy="44" r="16"/><path d="M826 44L832 50L842 38"/>
+      <circle cx="926" cy="99" r="7"/>
+    </g>
+    <circle cx="834" cy="154" r="9" stroke="#ffbf72" fill="#0c1724"/>
+  </g>
+</svg>

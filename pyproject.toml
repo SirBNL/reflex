@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sirbnl-reflex-decisions"
+dynamic = ["version"]
+description = "Local decision rules with independent audits and fallback for AI agents"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+reflex-decisions = "reflex_decisions.__main__:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "reflex_decisions.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["reflex_decisions", "reflex_lab", "reflex_lab.sim"]
+
+[tool.setuptools.package-data]
+reflex_decisions = ["py.typed"]
