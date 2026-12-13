@@ -31,3 +31,19 @@ class Recovery(unittest.TestCase):
             self.assertEqual(route.explain(x).label, "L")
             self.assertEqual(route.explain(row("00000")).label, "R")
             self.assertEqual(route.stats()["alarms"], 2)
+
+    def test_retired_branch_needs_distinct_new_witnesses(self):
+        with Reflex(mode="adaptive", support=2, minimum=2) as lab:
+            d = lab.register("route", {"region": ["east", "west"], "n": ["1", "2", "3"]},
+                             ["accept", "review"])
+            x = [dict(region="east", n=str(i)) for i in [1, 2]]
+            for i, features in enumerate(x):
+                d.observe(str(i), features, "accept")
+            for i, features in enumerate(x):
+                for j in range(2):
+                    d.observe(f"change{i}{j}", features, "review")
+                if i == 0:
+                    d.observe("repeat", features, "review")
+                    self.assertTrue(d.inspect()["retired"])
+            self.assertEqual(d.inspect()["retired"], [])
+            self.assertEqual(d.history()[-1]["event"], "path_revalidated")

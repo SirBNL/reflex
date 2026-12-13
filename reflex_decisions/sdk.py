@@ -286,13 +286,13 @@ class Decision:
                         rules=self._rules(s), quarantined=[
                             dict(features=s.fields(k), candidate=v, streak=n)
                             for k, (v, n) in s.pending.items()],
-                        retired=[dict(when=cell, label=v) for cell, v in s.retired.items()])
+                        retired=[dict(when=cell, label=v[0]) for cell, v in s.retired.items()])
 
     @staticmethod
     def _rules(state):
         return [dict(**asdict(r), recent_errors=list(state.errors.get(r.when, ())),
                      last_verified=state.at.get(r.when)) for r in state.model.rules()
-                if len(r.when) == len(state.model.names) or r.when not in state.retired]
+                if len(r.when) == len(state.model.names) or not state.blocked(r.when)]
 
     def _bundle(self, state):
         return dict(format=1, name=self.name, spec=json.loads(self._spec),

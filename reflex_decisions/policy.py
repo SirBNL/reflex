@@ -56,7 +56,7 @@ class Evidence:
         self.at: dict[Cell, int] = {}
         self.hits = Counter()
         self.errors = defaultdict(lambda: deque(maxlen=8))
-        self.retired: dict[Cell, str] = {}
+        self.retired: dict[Cell, tuple[str, int]] = {}
         self.log: list[dict] = []
         self.tick = self.sequence = self.observations = 0
 
@@ -66,6 +66,11 @@ class Evidence:
     def fields(self, key: Key) -> Features:
         return dict(zip(self.model.names, key))
 
+    def blocked(self, cell: Cell) -> bool:
+        # Removing a disputed witness can make a formerly impure path look pure.
+        return cell in self.retired or any(
+            all(self.fields(key)[k] == v for k, v in cell) for key in self.pending)
+
     def predict(self, x: Features) -> Explanation:
         if not self.contract.valid(x):
             return Explanation(None, "schema")
@@ -73,7 +78,7 @@ class Evidence:
             return Explanation(None, "quarantine")
         prediction = self.model.predict(x)
         if prediction.reason != "exact" and any(
-                rule.when in self.retired for rule in prediction.rules):
+                self.blocked(rule.when) for rule in prediction.rules):
             return Explanation(None, "retired")
         return prediction
 
@@ -133,7 +138,7 @@ class Evidence:
             if expected is not None:
                 self.errors[cell].append(int(expected != label))
                 if expected != label and cell != exact and cell not in self.retired:
-                    self.retired[cell] = expected
+                    self.retired[cell] = expected, max(self.sequence, sequence)
                     self.note("retired", key, rule=cell, expected=expected, received=label,
                               reason="verified counterexample to a supported path")
         if mismatch or was_pending:
@@ -156,3 +161,12 @@ class Evidence:
         if key not in self.confirmed:
             self.confirmed[key] = label
             self._index(key, label)
+
+        # A retired path can return only on distinct post-alarm evidence.
+        for cell in sorted(cells & self.retired.keys()):
+            prior, cutoff = self.retired[cell]
+            path = self.model._rule(cell)
+            if path and sum(self.last[k] > cutoff for k in self.model.contexts[cell]) >= self.limits.support:
+                del self.retired[cell]
+                self.note("path_revalidated", key, rule=cell, prior=prior, label=path.label,
+                          reason="pure path with fresh distinct witnesses")
