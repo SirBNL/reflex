@@ -170,6 +170,29 @@ class SDK(unittest.TestCase):
         self.assertEqual(run(1, False), run(1, True))
         self.assertNotEqual(run(1, True), run(2, True))
 
+    def test_validate_replayed_requests_and_zero_budget(self):
+        with Reflex(mode="adaptive", audit=Audit(budget=0, interval=1)) as lab:
+            d = register(lab)
+            d.observe("one", X, "one")
+            result = d.decide(X, lambda: "two", verify=self.fail, learn=False)
+            self.assertEqual(result.audit, "exhausted")
+            self.assertIsNone(result.ticket)
+            self.assertEqual(d.stats()["audits"], 0)
+            state = json.loads(d.export_state())
+            state["records"].append(state["records"][-1])
+            with self.assertRaises(ValueError):
+                d.import_state(json.dumps(state))
+            self.assertEqual(d.stats()["total"], 1)
+
+    def test_callback_failure_does_not_discard_verified_contradiction(self):
+        with Reflex(mode="adaptive", audit=Audit(rate=1)) as lab:
+            d = register(lab)
+            d.observe("first", X, "one")
+            with self.assertRaises(ValueError):
+                d.decide(X, lambda: "invalid", verify=lambda: "two")
+            self.assertEqual(lab.open("desk").explain(X).reason, "quarantine")
+            self.assertEqual(d.stats()["calls"], 2)
+
     def test_configuration(self):
         for config in [dict(rate=float("nan")), dict(budget=-1), dict(window=1, budget=2),
                        dict(seed=True), dict(interval=0), dict(confirmations=1)]:

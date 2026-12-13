@@ -21,6 +21,7 @@ class Journal(Evidence):
         super().__init__(*args)
         self.records: list[list] = []
         self.events: dict[str, list] = {}
+        self.issued: set[str] = set()
         self.tickets: dict[str, tuple] = {}
         self.answered: dict[str, str] = {}
         self.visits: dict[tuple, int] = {}
@@ -80,16 +81,23 @@ class Journal(Evidence):
             raise ValueError("invalid request")
         if type(learn) is not bool or type(failed) is not bool:
             raise ValueError("invalid flags")
-        if token(ticket) in self.tickets:
+        if token(ticket) in self.issued:
             raise ValueError("duplicate ticket")
         if status not in ("skip", "missing", "exhausted", "unavailable", "verified", "error"):
             raise ValueError("invalid audit status")
         if (status == "skip") != (plan.due is None):
             raise ValueError("inconsistent audit")
+        if status == "error" and not failed:
+            raise ValueError("unreported verifier failure")
+        if failed and can_return(plan, mode, checked):
+            raise ValueError("automatic request cannot have a failed callback")
+        if mode == "calibrate" and not learn:
+            raise ValueError("invalid calibration record")
         if (checked is not None) != (status == "verified"):
             raise ValueError("inconsistent receipt")
         if checked is not None and token(checked) not in self.contract.labels:
             raise ValueError("verifier outside contract")
+        self.issued.add(ticket)
         self.sequence += 1
         key = self.key(x)
         if mode != "shadow":
