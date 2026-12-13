@@ -21,6 +21,11 @@ LEGACY = {
 
 V1 = {
     "LICENSE",
+    "README-FA.md",
+    "assets/readme-hero.svg",
+    "assets/readme-demo.svg",
+    "assets/readme-results.svg",
+    "tools/render_readme.py",
     ".github/workflows/ci.yml",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
