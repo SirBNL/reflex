@@ -16,3 +16,25 @@ and check. Run python verify.py from the repository root on reviewed changes.
 Keep new tests offline. Report failures, abstentions, label budgets and seeds.
 Separate measured local timings from simulated estimates. Review the diff before
 merging. The manifest is a regression check, not a security boundary.
+
+## V1 release agreement
+
+Keep the R0 agreement and manifest, R2 and R3 sources, tests, reports and CLI
+frozen. The original architecture is archived at docs/R2-architecture.md.
+The v1 package lives in reflex_decisions. Add inventory paths explicitly in
+verify.py. Never suppress unexpected files, relax the original checks, change
+a frozen hash or replace a stored benchmark to make a run pass.
+
+Use CPython 3.12. The runtime has no third-party dependencies. Packaging uses
+local setuptools and wheel outside the checkout. Examples and evaluation
+must run offline by default. Never exercise the optional live transport during
+development or verification. The host owns actions. Never interpret labels as
+code. Keep simulations out of serving and count all verification attempts.
+
+Use development seeds for iteration. Do not select policies using final labels.
+Keep sealed scoring separate from online, post-proposal feedback. State missed
+and censored changes, false alarms, all costs and timing limitations. Run
+targeted unittest modules while iterating. Before release run
+`python -m tools.release_check` on Linux. It includes `python verify.py`,
+paired R3 and V1 replay and an offline isolated wheel smoke test. Review
+source changes, generated evidence and documentation before distribution.
