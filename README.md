@@ -1,4 +1,4 @@
-# Reflex v0.2
+# Reflex v0.3
 
 An offline Python SDK for learning repeated categorical decisions from verified
 examples. Reflex returns labels. Your application supplies a fallback and decides
@@ -34,6 +34,23 @@ Choose a new file for each JSON run. The benchmark includes cold starts,
 calibration, held-out tasks and a policy change in three simulated environments.
 Read [the R2 findings](reports/R2.md) and [machine-readable results](reports/R2.json)
 before interpreting the numbers. All calls and token estimates are simulated.
+
+## R3 selective calibration
+
+Run `python -m reflex_lab.compare --output /tmp/reflex-r3.json` with an unused
+path for the paired [R3 experiment](reports/R3.md). The original benchmark and
+`from reflex_lab import Reflex` still use R2.
+
+For R3 use `from reflex_lab.r3 import ReflexV3, StopCalibration` and a dedicated
+database. Registration, verified observations and routing follow the example
+below. In adaptive mode, call `route.begin_batch(remaining)` with the expected
+number of future decisions before each separate calibration batch.
+`label, purchased = route.calibrate(x, request)` calls the zero-argument
+supplier only when buying evidence. Observe only purchased, independently
+verified results. On `StopCalibration`, skip the unresolved calibration item
+and any dependent steps. Use `decide` for serving. `route.economics()` tracks
+costs for the lifetime of that handle. Reopening restores verified evidence
+and starts fresh sampling estimates and cost counters.
 
 ## Minimal integration
 
