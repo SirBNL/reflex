@@ -60,9 +60,14 @@ class Examples(unittest.TestCase):
     def test_generated_assets_and_links(self):
         for path, content in artifacts().items():
             self.assertEqual((ROOT / path).read_text(), content)
+        from tools.render_readme import artifacts as readme_artifacts
+        for path, content in readme_artifacts().items():
+            self.assertEqual((ROOT / path).read_text(), content)
         for path in (ROOT / "assets").glob("*.svg"):
             ElementTree.parse(path)
         for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("reports/*.md")]:
+            for image in re.findall(r'(?:src|srcset)="(assets/[^"]+)"', path.read_text()):
+                self.assertTrue((path.parent / image).is_file(), (path, image))
             for link in re.findall(r"\]\(([^)]+)\)", path.read_text()):
                 if not link.startswith(("https://", "#")):
                     self.assertTrue((path.parent / link).exists(), (path, link))
@@ -72,7 +77,18 @@ class Examples(unittest.TestCase):
         snippet = inspect.getsource(minimal).split('"""')[-1].strip()
         preamble, rest = snippet.split("def main():\n")
         body = dedent(rest.split('if __name__')[0]).strip()
-        self.assertEqual([b.strip() for b in blocks], [preamble.rstrip() + "\n\n" + body])
+        self.assertEqual(len(blocks), 2)
+        self.assertEqual(blocks[0].strip(), preamble.rstrip() + "\n\n" + body)
+        for block in blocks:
+            with redirect_stdout(StringIO()) as out:
+                namespace = {}
+                exec(compile(block, "README.md", "exec"), namespace)
+            if block == blocks[0]:
+                self.assertEqual(out.getvalue().strip(), "automatic priority")
+            else:
+                self.assertEqual(namespace["result"].source, "fallback")
+                self.assertEqual(namespace["result"].label, "queue")
+                self.assertIn("queue", out.getvalue())
         with redirect_stdout(StringIO()) as out:
             minimal.main()
         self.assertIn("automatic priority", out.getvalue())

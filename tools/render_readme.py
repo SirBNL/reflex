@@ -131,14 +131,81 @@ def results_card(report):
 """)
 
 
+
+def light_theme(image):
+    """Use a separate high-contrast palette for GitHub's light theme."""
+    palette = {
+        "#EAF7FA": "#172E36", "#A6BCC5": "#48616B",
+        "#9AF0D1": "#126B57", "#FFD28C": "#8C5318",
+        "#111F2A": "#FFFFFF", "#09151C": "#EDF7F5",
+        "#275E55": "#B8E8D8", "#0B1720": "#F2FAF7",
+        "#264651": "#BFD8D4", "#54C5AA": "#21876D",
+        "#2B4954": "#C2D8D6", "#192F36": "#DDF2EB",
+        "#3B655E": "#90C4B5", "#355A5B": "#87B9B0",
+        "#B59369": "#C18A43", "#0C2028": "#E7F5F0",
+        "#112D33": "#D6F1E7", "#568479": "#83BBAA",
+        "#2A2727": "#FFF0D7", "#8A6D53": "#D4AA73",
+        "#112631": "#FFFFFF", "#7196A5": "#426B7C",
+        "#213640": "#DDE9E9",
+    }
+    return re.sub("|".join(palette), lambda m: palette[m[0]], image)
+
+
+def architecture_card():
+    return svg(
+        "Decision lifecycle and ownership boundary",
+        "Independent receipts feed the evidence journal. A decision gate either returns a local label, requests an independent audit, or falls back to the host. The host owns execution.",
+        400,
+        """
+  <text x="46" y="46" class="mono mint" font-size="15">DECISION LIFECYCLE</text>
+  <text x="1034" y="46" class="mono muted" text-anchor="end" font-size="14">LOCAL RUNTIME · HOST-OWNED EXECUTION</text>
+  <rect x="46" y="78" width="216" height="100" rx="14" fill="#112631" stroke="#2B4954"/>
+  <text x="154" y="109" class="mono muted" text-anchor="middle" font-size="13">HOST INPUT</text>
+  <text x="154" y="144" text-anchor="middle" font-size="22" font-weight="650">Bounded input</text>
+  <rect x="324" y="78" width="280" height="100" rx="14" fill="#112D33" stroke="#568479"/>
+  <text x="464" y="110" class="mono mint" text-anchor="middle" font-size="13">REFLEX</text>
+  <text x="464" y="145" text-anchor="middle" font-size="23" font-weight="650">Evidence &amp; audit gate</text>
+  <path d="M262 128H324 M604 128H666V113H724 M666 128V216H724" fill="none" stroke="#355A5B" stroke-width="2.5"/>
+  <path d="M316 123L324 128L316 133 M716 108L724 113L716 118 M716 211L724 216L716 221" fill="none" stroke="#355A5B" stroke-width="2.5"/>
+  <rect x="724" y="78" width="310" height="70" rx="12" fill="#112D33" stroke="#568479"/>
+  <text x="744" y="106" class="mint" font-size="20" font-weight="650">Local label</text>
+  <text x="744" y="128" class="muted" font-size="15">Eligible or confirmed by audit</text>
+  <rect x="724" y="180" width="310" height="70" rx="12" fill="#2A2727" stroke="#8A6D53"/>
+  <text x="744" y="208" class="amber" font-size="20" font-weight="650">Host fallback</text>
+  <text x="744" y="230" class="muted" font-size="15">Uncertain, disputed or unavailable</text>
+  <rect x="324" y="238" width="280" height="96" rx="14" fill="#112631" stroke="#2B4954"/>
+  <text x="464" y="272" text-anchor="middle" font-size="22" font-weight="650">SQLite evidence journal</text>
+  <text x="464" y="302" class="muted" text-anchor="middle" font-size="15">Learn · retire · quarantine</text>
+  <rect x="46" y="238" width="216" height="96" rx="14" fill="#112631" stroke="#2B4954"/>
+  <text x="154" y="269" text-anchor="middle" font-size="18" font-weight="650">Independent verifier</text>
+  <text x="154" y="299" class="muted" text-anchor="middle" font-size="15">Authoritative receipts</text>
+  <path d="M262 286H324 M464 238V178" fill="none" stroke="#355A5B" stroke-width="2.5"/>
+  <path d="M316 281L324 286L316 291 M459 186L464 178L469 186" fill="none" stroke="#355A5B" stroke-width="2.5"/>
+  <path d="M400 178V204H154V238" fill="none" stroke="#B59369" stroke-dasharray="4 6" stroke-width="2"/>
+  <text x="277" y="197" class="amber" text-anchor="middle" font-size="12">audit</text>
+  <text x="46" y="369" class="muted" font-size="16">Fallback outputs are not evidence. Authorization and side effects stay with the host.</text>
+""",
+    )
+
+
 def artifacts():
     version = re.search(r'^__version__ = "([^"]+)"',
                         (ROOT / "reflex_decisions/__init__.py").read_text(), re.M)[1]
-    return {
+    base = {
         "assets/readme-hero.svg": hero(version),
         "assets/readme-demo.svg": demo_card((ROOT / "reports/demo.txt").read_text()),
         "assets/readme-results.svg": results_card(json.loads((ROOT / "reports/V1.json").read_text())),
     }
+    themed = {
+        "hero": base["assets/readme-hero.svg"].replace("Teach your agent when it", "Local decisions.").replace("can skip the model.", "Verified by evidence."),
+        "lifecycle": base["assets/readme-demo.svg"],
+        "architecture": architecture_card(),
+        "benchmarks": base["assets/readme-results.svg"],
+    }
+    for name, image in themed.items():
+        base[f"assets/readme-{name}-dark.svg"] = image
+        base[f"assets/readme-{name}-light.svg"] = light_theme(image)
+    return base
 
 
 if __name__ == "__main__":

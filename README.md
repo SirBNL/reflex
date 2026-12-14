@@ -1,7 +1,11 @@
 <div align="center">
 
 <a href="https://github.com/SirBNL/reflex/releases/tag/v1.0.0">
-<img src="assets/readme-hero.svg" width="100%" alt="Reflex — Local Python decision runtime for AI agents. Learn categorical routing rules from verified outcomes, audit under budget, and fall back under uncertainty." />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme-hero-light.svg" />
+  <img src="assets/readme-hero-dark.svg" width="100%" alt="Reflex — Local Python decision runtime for AI agents. Learn categorical routing rules from verified outcomes, audit under budget, and fall back under uncertainty." />
+</picture>
 </a>
 
 <br />
@@ -28,13 +32,13 @@ Think **support queue routing**, **document parser selection**, or **CI test-sui
 
 ## Why Reflex
 
-| Guarantee | How Reflex Enforces It |
+| Design principle | How Reflex Enforces It |
 | --- | --- |
 | **Shadow-First Adoption** | `Reflex()` defaults to shadow mode: your host agent remains in control while Reflex logs proposals side-by-side against real verified receipts. |
 | **Independent Truth Only** | Fallback answers never self-certify as training data. Evidence enters exclusively via authoritative `observe()`, delayed `feedback()`, or a `verify` callback. |
 | **Budgeted Self-Auditing** | Eligible predictions are sampled deterministically under an explicit `Audit(seed, interval, budget)` contract. Unavailable verifiers fail safe to fallback. |
 | **Instant Quarantine & Recovery** | A single audit dispute retires contradicted paths, quarantines the affected context, and requires fresh agreeing confirmations before local reuse resumes. |
-| **Zero-Dependency Local Runtime** | Pure Python 3.12+ backed by SQLite transactions, versioned rollback, canonical JSON export/import, and **65.6 µs** mean local routing latency. |
+| **Zero-Dependency Local Runtime** | Pure Python 3.12+ backed by SQLite transactions, versioned rollback, canonical JSON export/import, and **65.6 µs** mean SDK routing latency in the synthetic Linux study. |
 
 ## Quick Start
 
@@ -46,7 +50,11 @@ cd reflex
 python -m reflex_decisions demo --plain
 ```
 
-<img src="assets/readme-demo.svg" width="100%" alt="Offline support queue replay across 191 decisions: learned reuse, hidden exception caught at request 91, and policy shift recovered at request 112 with 69.1% net call savings." />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-lifecycle-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme-lifecycle-light.svg" />
+  <img src="assets/readme-lifecycle-dark.svg" width="100%" alt="Offline support queue replay across 191 decisions: learned reuse, hidden exception caught at request 91, and policy shift recovered at request 112 with 69.1% net call savings." />
+</picture>
 
 > **What you see in the terminal:** Starting from 30 verified bootstrap examples, Reflex serves 80 repeat tickets locally with zero errors. When a hidden exception appears, **Audit #91** detects the mismatch after 7 misses, retires 5 contradicted paths, and resumes `triage` after two confirmations at **#92**. A later unannounced policy shift is caught at **#112** and recovered at **#113** — finishing with **132 / 191 calls saved (69.1%)** and **180 / 191 correct decisions**.
 
@@ -59,21 +67,16 @@ Wrap your existing agent call as the fallback. Start in **shadow mode** (`Reflex
 ```python
 from reflex_decisions import Reflex
 
-def agent() -> str:
+
+def agent():
     return "review"
 
 with Reflex(mode="adaptive") as lab:
-    route = lab.register(
-        "queue",
-        schema={"tier": ["free", "pro"]},
-        labels=["review", "priority"],
-    )
-
+    route = lab.register("queue", {"tier": ["free", "pro"]}, ["review", "priority"])
     x = {"tier": "pro"}
-    route.observe("receipt-7", x, "priority")  # authoritative external outcome
-
-    result = route.decide(x, agent, verify=lambda: "priority")
-    print(result.source, result.label)  # -> automatic priority
+    route.observe("receipt-7", x, "priority")
+    answer = route.decide(x, agent, verify=lambda: "priority")
+    print(answer.source, answer.label)
 ```
 
 <details>
@@ -103,20 +106,11 @@ See [`examples/workflow.py`](examples/workflow.py) for a full 30-request host to
 
 ## How Reflex Works
 
-```mermaid
-flowchart TD
-    A["Verified outcomes"] --> B["SQLite evidence journal"]
-    B --> C["Propose a label"]
-    C --> D{"Evidence and audit gate"}
-    D -->|Eligible| E["Return learned label"]
-    D -->|Uncertain| F["Host fallback"]
-    D -->|Audit due| G{"Independent check"}
-    G -->|Confirmed| E
-    G -->|Disagrees| H["Quarantine disputed input"]
-    H --> B
-    H --> F
-    G -->|Unavailable| F
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-architecture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme-architecture-light.svg" />
+  <img src="assets/readme-architecture-dark.svg" width="100%" alt="Verified receipts enter the evidence journal; a proposed label passes an evidence and audit gate or returns to host fallback." />
+</picture>
 
 | Stage | Mechanism | Safety Invariant |
 | --- | --- | --- |
@@ -130,7 +124,11 @@ flowchart TD
 
 **Paired synthetic evaluation** across **9,000 tasks** and **34,018 decisions** spanning coding, support, and document workflows (3 sealed seeds: `85001`, `85009`, `85021`). Every fallback, calibration, and audit call is charged against total cost.
 
-<img src="assets/readme-results.svg" width="100%" alt="Net simulated call reduction across 34,018 synthetic decisions: 42.48% for audited Reflex v1 vs 31.96% for repeat-skipping cache, with 88% fewer hidden-exception errors and 65.6 microsecond mean SDK latency." />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-benchmarks-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme-benchmarks-light.svg" />
+  <img src="assets/readme-benchmarks-dark.svg" width="100%" alt="Net simulated call reduction across 34,018 synthetic decisions: 42.48% for audited Reflex v1 vs 31.96% for repeat-skipping cache." />
+</picture>
 
 | System | Raw Coverage | Fallback | Calibration | Audits | Equivalent Calls | Net Saved | Task Success | Unseen Routed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -156,7 +154,7 @@ Each row aggregates 3 sealed online streams. Detection and recovery count expose
 | Rare exception × 400 | 17 | 15 / 1,198 | 1 / 0 / 3 | 72 | 86.33% |
 | Noisy verifier × 400 | 900 | 19 / 1,003 | 2 / 2 / 3 | 185 | 60.67% |
 
-**Key honest finding:** Auditing reliably caught repeated hidden exceptions (**300 → 36** wrong) and abrupt/gradual shifts, while rare exceptions (15 of 17 missed over long streams) and noisy verifiers (false alarms) remain fundamental limits of finite sampling.
+**Key honest finding:** Auditing reliably caught repeated hidden exceptions (**300 → 36** wrong) and abrupt/gradual shifts, while rare exceptions (15 wrong decisions versus 17 for R3 over long streams) and noisy verifiers (false alarms) remain fundamental limits of finite sampling.
 
 [Full V1 study report](reports/V1.md) &nbsp;·&nbsp; [Benchmark protocol](docs/benchmarks.md) &nbsp;·&nbsp; [Raw JSON data](reports/V1.json)
 

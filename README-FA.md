@@ -1,7 +1,11 @@
 <div align="center">
 
 <a href="https://github.com/SirBNL/reflex/releases/tag/v1.0.0">
-  <img src="assets/readme-hero.svg" width="100%" alt="Reflex" />
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme-hero-light.svg" />
+  <img src="assets/readme-hero-dark.svg" width="100%" alt="Reflex" />
+</picture>
 </a>
 
 [اجرای دمو](#اجرای-دمو) &nbsp;·&nbsp; [نتایج](#نتایج) &nbsp;·&nbsp; [راهنمای انگلیسی](README.md) &nbsp;·&nbsp; [نسخهٔ ۱](https://github.com/SirBNL/reflex/releases/tag/v1.0.0)
@@ -30,7 +34,11 @@ python -m reflex_decisions demo --plain
 
 </div>
 
-<img src="assets/readme-demo.svg" width="100%" alt="سه مرحله از دموی آفلاین مسیریابی و اصلاح قانون" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-lifecycle-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme-lifecycle-light.svg" />
+  <img src="assets/readme-lifecycle-dark.svg" width="100%" alt="سه مرحله از دموی آفلاین مسیریابی و اصلاح قانون" />
+</picture>
 
 <div dir="rtl">
 
